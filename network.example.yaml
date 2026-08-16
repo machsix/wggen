@@ -1,0 +1,35 @@
+# subnet of server nodes with public endpoints
+server_subnet: 10.10.1.0/25
+# subnet of client nodes that connect to server nodes directly and other client nodes through the relay
+client_subnet: 10.10.2.0/25
+# subnet of client nodes that always connect to the relay
+vpn_subnet: 10.10.3.0/25
+# relay node
+relay: A0
+listen_port: 51820
+# Change this to a long, secret, random value before generating real keys.
+seed: 847392615
+
+server:
+  A0:
+    address: 10.10.1.1
+    endpoint: a0.example.com:51820
+    # Optional wg-quick interface hooks:
+    postup: iptables -I FORWARD -i %i -j ACCEPT; iptables -I FORWARD -o %i -j ACCEPT; iptables -t nat -A POSTROUTING -o ens3 -j MASQUERADE
+    postdown: iptables -D FORWARD -i %i -j ACCEPT; iptables -D FORWARD -o %i -j ACCEPT; iptables -t nat -D POSTROUTING -o ens3 -j MASQUERADE
+    # Optional: specify a private key for the server. If not specified, a random key will be generated.
+    private_key: 3oa3cQ1okv53M9eIivrmQ/sksskskkskskmgJQaeHdY=
+  A1:
+    address: 10.10.1.2
+    endpoint: a1.example.com:51820
+
+client:
+  B0:
+    address: 10.10.2.1
+  B1:
+    address: 10.10.2.2
+
+# Hub-and-spoke nodes that connect only to the relay.
+vpn:
+  C0:
+    address: 10.10.3.1
