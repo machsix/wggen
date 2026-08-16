@@ -71,3 +71,7 @@ The hosts must also allow forwarded WireGuard traffic in their firewall. The rel
 ## Validation
 
 Validation checks CIDRs, address membership, usable and unique IPs, node names, relay selection, server endpoints and ports, the seed, key shape, and duplicate derived public keys. The three subnets must not overlap.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
