@@ -22,6 +22,18 @@ When a node has `private_key` in YAML, that key is used directly. Otherwise the 
 
 Use a long, randomly generated secret for `seed` in a real deployment. Anyone who learns or can guess it can derive every generated private key. Changing the seed or a node name changes that node's key.
 
+### Browser version
+
+Open `html/index.html` directly, serve the `html` directory through a local static web server, or deploy the repository with GitHub Pages. For example:
+
+```console
+python -m http.server 8000 --directory html
+```
+
+Then visit `http://localhost:8000`. The browser version validates YAML, generates and previews every configuration, renders the network topology, provides an import QR code for each node, and downloads all configurations as a ZIP. The editor saves its YAML in browser local storage so it survives reloads. Processing happens entirely in the browser; it does not send the YAML or generated keys to a server. The page loads its YAML, ZIP, Mermaid, and QR libraries from public CDNs, so the first load requires an internet connection.
+
+To publish the frontend with GitHub Pages, open the repository's **Settings → Pages** and set **Source** to **GitHub Actions**. The included workflow deploys the contents of `html/` whenever files in that directory change on `master`. It can also be started manually from the **Actions** tab.
+
 ## Example topology
 
 The following topology is generated from `network.example.yaml`. Solid lines are direct WireGuard peerings. Dashed arrows are routed traffic paths through A0; they are not direct peerings.

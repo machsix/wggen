@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Generate WireGuard configurations locally in your browser from YAML.">
+  <title>wggen — WireGuard configuration generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Browser-only WireGuard tooling</p>
+        <h1>wggen</h1>
+        <p class="lede">Turn one network description into every peer configuration. Your YAML and private keys stay in this browser.</p>
+      </div>
+      <div class="privacy"><span class="privacy-dot"></span> Local processing only</div>
+    </header>
+
+    <section class="workspace" aria-label="WireGuard configuration generator">
+      <div class="editor-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="step">01</span>
+            <h2>Network YAML</h2>
+          </div>
+          <label class="file-button">
+            Open file
+            <input id="file-input" type="file" accept=".yaml,.yml,text/yaml,application/yaml">
+          </label>
+        </div>
+        <textarea id="yaml-input" spellcheck="false" aria-label="Network YAML"></textarea>
+        <div class="actions">
+          <button id="validate-button" class="button secondary" type="button">Validate</button>
+          <button id="generate-button" class="button primary" type="button">Generate configs</button>
+        </div>
+        <div id="status" class="status neutral" role="status" aria-live="polite">Ready for a network definition.</div>
+      </div>
+
+      <div class="output-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="step">02</span>
+            <h2>Generated configs</h2>
+          </div>
+          <button id="download-button" class="button download" type="button" disabled>Download ZIP</button>
+        </div>
+        <div id="summary" class="summary empty">Generate the YAML to preview each node’s <code>wg0.conf</code>.</div>
+        <div id="tabs" class="tabs" role="tablist" aria-label="Generated nodes"></div>
+        <pre id="preview" class="preview" tabindex="0"><code># No configuration generated yet.</code></pre>
+        <div class="visuals">
+          <section class="visual-card topology-card" aria-labelledby="topology-title">
+            <div class="visual-heading">
+              <h3 id="topology-title">Network topology</h3>
+              <span>Generated from YAML</span>
+            </div>
+            <div id="topology" class="topology-placeholder" role="button" tabindex="0" aria-label="Open enlarged network topology">The topology appears after generation.</div>
+          </section>
+          <section class="visual-card qr-card" aria-labelledby="qr-title">
+            <div class="visual-heading">
+              <h3 id="qr-title">Node QR code</h3>
+              <span id="qr-node">Select a node</span>
+            </div>
+            <div id="qr-code" class="qr-placeholder">Generate configurations to create QR codes.</div>
+            <p>Scan with a WireGuard mobile client to import the selected configuration.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="topology-modal" aria-labelledby="topology-modal-title">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">Network map</p>
+          <h2 id="topology-modal-title">Topology</h2>
+        </div>
+        <button id="topology-close" class="modal-close" type="button" aria-label="Close enlarged topology">Close</button>
+      </div>
+      <div id="topology-zoom" class="topology-zoom"></div>
+    </dialog>
+
+    <footer>
+      <span>Deterministic keys · RFC 7748 X25519 · No uploads</span>
+      <a href="https://github.com/machsix/wggen" target="_blank" rel="noreferrer">View source on GitHub</a>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js" integrity="sha256-Rdw90D3AegZwWiwpibjH9wkBPwS9U4bjJ51ORH8H69c=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" integrity="sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js" integrity="sha256-B+N9+pezN8zIU2XVft35m5cG8J2ztZsmDQMzsjs0PEs=" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha256-xUHvBjJ4hahBW8qN9gceFBibSFUzbe9PNttUvehITzY=" crossorigin="anonymous"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
